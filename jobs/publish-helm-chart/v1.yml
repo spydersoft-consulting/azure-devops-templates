@@ -56,3 +56,5 @@ jobs:
       - script: |
           helm push "$(Build.ArtifactStagingDirectory)/${{ parameters.chartName }}-${{ parameters.chartVersion }}.tgz" oci://${{ parameters.ociRegistry }}
         displayName: Push Chart to OCI Registry
+        # GHCR can report a manifest it has just accepted as not found when Helm tags it.
+        retryCountOnTaskFailure: 4
