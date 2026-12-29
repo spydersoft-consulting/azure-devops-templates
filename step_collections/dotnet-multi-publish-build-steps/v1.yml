@@ -78,7 +78,7 @@ steps:
 
   - ${{ if eq(parameters.executeSonar, true) }}:
       - ${{ if eq(parameters.useSonarCloud, true) }}:
-          - task: SonarCloudPrepare@3
+          - task: SonarCloudPrepare@5
             inputs:
               SonarCloud: ${{ parameters.sonarEndpointName }}
               organization: ${{ parameters.sonarCloudOrganization }}
@@ -91,10 +91,10 @@ steps:
                 sonar.cs.cobertura.reportsPaths="$(Agent.TempDirectory)/ResultFiles/**/coverage.cobertura.xml"
                 ${{ parameters.sonarExtraProperties }}
       - ${{ else }}:
-          - task: SonarQubePrepare@5
+          - task: SonarQubePrepare@9
             inputs:
               SonarQube: ${{ parameters.sonarEndpointName }}
-              scannerMode: "MSBuild"
+              scannerMode: "dotnet"
               projectKey: ${{ parameters.sonarProjectKey }}
               projectName: ${{ parameters.sonarProjectName }}
               extraProperties: |
@@ -202,10 +202,10 @@ steps:
 
   - ${{ if eq(parameters.executeSonar, true) }}:
       - ${{ if eq(parameters.useSonarCloud, true) }}:
-          - task: SonarCloudAnalyze@3
+          - task: SonarCloudAnalyze@5
             inputs:
-              jdkversion: "JAVA_HOME_17_X64"
-          - task: SonarCloudPublish@3
+              jdkversion: "JAVA_HOME_21_X64"
+          - task: SonarCloudPublish@5
             inputs:
               pollingTimeoutSec: "300"
       - ${{ else }}:
@@ -213,8 +213,8 @@ steps:
               $params = "$env:SONARQUBE_SCANNER_PARAMS" -replace '"sonar.branch.name":"[\w,/,-]*"\,?'
               Write-Host "##vso[task.setvariable variable=SONARQUBE_SCANNER_PARAMS]$params"
             displayName: Replace branch name
-          - task: SonarQubeAnalyze@5
-          - task: SonarQubePublish@5
+          - task: SonarQubeAnalyze@9
+          - task: SonarQubePublish@9
             inputs:
               pollingTimeoutSec: "300"
 
