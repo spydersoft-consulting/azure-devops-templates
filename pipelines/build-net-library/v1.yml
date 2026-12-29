@@ -20,7 +20,7 @@ parameters:
     default: true
   - name: gitVersionVersion
     type: string
-    default: "6.0.x"
+    default: "6.x"
 
   # Nuget Restore
   - name: projectsToRestore
@@ -122,12 +122,14 @@ jobs:
               version: ${{ version }}
 
       - ${{ if eq(parameters.executeGitVersion, true) }}:
-          - task: gitversion/setup@3
+          - task: gitversion-setup@4
             displayName: Setup GitVersion on Agent
             inputs:
               versionSpec: "${{ parameters.gitVersionVersion }}"
-          - task: gitversion/execute@3
+          - task: gitversion-execute@4
             displayName: Execute GitVersion to update build number
+            inputs:
+              buildNumberFormat: "${GitVersion_FullSemVer}"
 
       - ${{ if eq(parameters.executeSonar, true) }}:
           - ${{ if eq(parameters.useSonarcloud, true) }}:
@@ -275,7 +277,7 @@ jobs:
           packagesToPack: ${{ parameters.projectsToPack }}
           arguments: "--no-restore --no-build --configuration ${{ parameters.buildConfiguration }} --output $(Build.ArtifactStagingDirectory)"
           versioningScheme: byEnvVar
-          versionEnvVar: "GitVersion.SemVer"
+          versionEnvVar: "GitVersion_SemVer"
 
       - publish: "$(Build.ArtifactStagingDirectory)"
         artifact: "${{ parameters.buildArtifactName }}"

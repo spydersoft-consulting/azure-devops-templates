@@ -2,7 +2,7 @@ parameters:
   # Gitversion
   - name: gitVersionSpec
     type: string
-    default: "6.0.x"
+    default: "6.x"
 
   # .NET Build Parameters
   - name: buildProject
@@ -229,12 +229,14 @@ stages:
 
           - ${{ parameters.setupSteps }}
 
-          - task: gitversion/setup@3
+          - task: gitversion-setup@4
             displayName: Setup GitVersion on Agent
             inputs:
               versionSpec: ${{ parameters.gitVersionSpec }}
-          - task: gitversion/execute@3
+          - task: gitversion-execute@4
             displayName: Execute GitVersion to update build number
+            inputs:
+              buildNumberFormat: "${GitVersion_FullSemVer}"
 
           - ${{ if eq(parameters.uiEnabled, true) }}:
               - template: ../../step_collections/yarn-build-test/v1.yml
@@ -281,7 +283,7 @@ stages:
                   packDirectory: "$(Build.ArtifactStagingDirectory)/nuget"
                   arguments: "--no-restore --no-build --configuration ${{ parameters.buildConfiguration }}"
                   versioningScheme: byEnvVar
-                  versionEnvVar: "GitVersion.SemVer"
+                  versionEnvVar: "GitVersion_SemVer"
               - publish: "$(Build.ArtifactStagingDirectory)/nuget"
                 artifact: "nuget-packages"
                 displayName: Upload NuGet packages artifact
