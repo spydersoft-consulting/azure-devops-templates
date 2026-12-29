@@ -38,7 +38,7 @@ extends:
 | -------------------- | ------ | --------------------------------------------------------------------- | ------------- |
 | `publishProject`     | string | Projects to Publish. See [Specifying Projects](#specifying-projects). |               |
 | `buildProject`       | string | Projects to Build. See [Specifying Projects](#specifying-projects).   |               |
-| `netCoreVersion`     | string | NET SDK Version. See [UseDotNet@2][1] documentation for syntax.       | `6.0.x`       |
+| `netCoreVersion`     | string | NET SDK Version. See [UseDotNet@2][1] documentation for syntax.       | `6.x`         |
 | `buildConfiguration` | string | Build Configuration                                                   | `Release`     |
 
 ### BFF API Test Parameters

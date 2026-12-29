@@ -73,7 +73,7 @@ extends:
 
 | Name             | Type   | Description                              | Default Value |
 | ---------------- | ------ | ---------------------------------------- | ------------- |
-| `gitVersionSpec` | string | [GitVersion][1] tool version to install. | `6.0.x`       |
+| `gitVersionSpec` | string | [GitVersion][1] tool version to install. | `6.x`         |
 
 #### .NET Build
 

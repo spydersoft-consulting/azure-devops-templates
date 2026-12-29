@@ -20,7 +20,7 @@ parameters:
     default: true
   - name: gitVersionVersion
     type: string
-    default: "6.0.x"
+    default: "6.x"
 
   # Nuget Restore
   - name: projectsToRestore
