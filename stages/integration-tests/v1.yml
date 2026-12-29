@@ -101,7 +101,7 @@ stages:
             displayName: Use Node ${{ parameters.nodeVersion }}
             inputs:
               versionSource: "spec"
-              versionSpec: ${{ parameters.nodeVersion }}
+              version: ${{ parameters.nodeVersion }}
 
           # This job checks out fresh and never runs a DotNetCoreCLI@2 restore
           # task of its own, so the credential injection those tasks normally
